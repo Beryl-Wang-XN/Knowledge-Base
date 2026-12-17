@@ -4,9 +4,9 @@ captured: 2026-10-29
 from: intel
 module: G
 business: true
-status: open
+status: merged
 review_after:
-entry:
+entry: registry/models/gemini-4-carbon.md
 sources:
   - name: Google 博客 Introducing Gemini 4 Carbon
     url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/

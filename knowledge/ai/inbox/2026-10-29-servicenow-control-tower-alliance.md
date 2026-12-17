@@ -39,3 +39,4 @@ sources:
 ## 处置记录
 
 - 2026-10-29：新建，status=open。
+- 2026-11-30：用户点名学习。Business Wire 转载 SSL 中断，ServiceNow 新闻稿 403 / 429，创始成员和计量引述没有打开到原文，保持 open。

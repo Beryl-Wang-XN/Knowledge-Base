@@ -4,7 +4,7 @@ captured: 2026-10-29
 from: intel
 module: D-serving
 business: true
-status: open
+status: dropped
 review_after:
 entry:
 sources:
@@ -40,3 +40,4 @@ GitHub 引用 Artificial Analysis Coding Agent Index：Fusion Max **60** 分，�
 ## 处置记录
 
 - 2026-10-29：新建，status=open。
+- 2026-11-24：用户说这条不管了。

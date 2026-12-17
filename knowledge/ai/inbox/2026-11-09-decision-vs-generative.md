@@ -4,9 +4,9 @@ captured: 2026-11-09
 from: followup
 module: A-model
 business: false
-status: promote
+status: merged
 review_after:
-entry:
+entry: entries/A-model/decision-vs-generative.md
 sources:
   - name: TypeSafe《Introducing System One Models & Jev》
     url: https://typesafe.ai/blog/introducing-system-one-models-and-jev
@@ -34,3 +34,4 @@ sources:
 ## 处置记录
 
 - 2026-11-09：新建。场景、调用方式与用量已写回 `registry/models/jev.md` 和 `entries/E-economics/token-billing.md`。结构差别写入 `learning-plan.md`「从回顾排入的课」，status=promote。
+- 2026-11-24：并入 `entries/A-model/decision-vs-generative.md`。

@@ -4,9 +4,9 @@ captured: 2026-10-28
 from: intel
 module: F-landscape
 business: true
-status: open
+status: merged
 review_after:
-entry:
+entry: entries/F-landscape/maas-cloud-vendors.md
 sources:
   - name: OpenAI 新闻稿 Oracle apps in ChatGPT
     url: https://openai.com/index/oracle-apps-in-chatgpt

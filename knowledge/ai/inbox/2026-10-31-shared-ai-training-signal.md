@@ -4,9 +4,9 @@ captured: 2026-10-31
 from: intel
 module: F-landscape
 business: false
-status: open
+status: merged
 review_after:
-entry:
+entry: entries/F-landscape/model-vendors.md
 sources:
   - name: OpenAI：Making it easier for websites to express AI training preferences
     url: https://openai.com/index/helping-websites-express-ai-training-preferences

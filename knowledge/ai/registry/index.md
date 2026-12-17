@@ -102,6 +102,10 @@ flowchart LR
 - [x] Gemini 3.1 Pro Preview
 - [x] Jev（TypeSafe，结构化决策，不是聊天旗舰；不进上面的旗舰价表）
 - [x] Kimi K3.1 Pro（月之暗面；人民币牌价见档案，不进上面的旗舰价表）
+- [x] GPT-6.1 Terra（OpenAI 效率档；标准价 $1/$5，上下文未在发布博客给出，不进上面的旗舰价表）
+- [x] Gemini Robotics ER 2（Google Cloud 预览；输入 131072、输出 65536，价格没有准确数据，不进上面的旗舰价表）
+- [x] Genie 4（DeepMind 研究预览；价格和 API 规格没有准确数据，不进上面的旗舰价表）
+- [x] Gemini 4 Carbon（入门价 $2/$10，入门期后 $4/$20；截止日和 API ID 没有准确数据，不进上面的旗舰价表）
 - [ ] 智谱 GLM
 - [ ] 字节豆包 Doubao
 - [ ] 其他上架/对标模型

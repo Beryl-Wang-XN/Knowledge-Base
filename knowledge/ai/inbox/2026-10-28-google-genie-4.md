@@ -4,9 +4,9 @@ captured: 2026-10-28
 from: intel
 module: G
 business: true
-status: open
+status: merged
 review_after:
-entry:
+entry: registry/models/genie-4.md
 sources:
   - name: Google DeepMind Genie 4
     url: https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/

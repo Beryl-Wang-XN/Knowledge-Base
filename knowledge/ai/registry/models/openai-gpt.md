@@ -257,6 +257,7 @@ Artificial Analysis 对 **GPT-5.6 Sol（max）**的独立记录：
 
 | 日期 | 变更（价格/能力/版本） |
 |---|---|
+| 2026-11-24 | GPT-6.1 Terra 发布，标准 API 价每百万 token 输入 $1、缓存输入 $0.05、输出 $5。另见 `gpt-6.1-terra.md`。不改本档案的 GPT-5.6 牌价。 |
 | 2026-11-05 | Decisions API 一般可用，基于 GPT-6 Luna。公告价是每百万 input token $0.10、缓存 input $0.01，不收 output token 费。不改本档案的 GPT-5.6 牌价。 |
 | 2026-10-22 | OpenAI 宣布前沿模型与 Codex 将进入 Google Cloud Model Garden，未来数周一般可用。公告无价格、无型号清单。不改本档案的 GPT-5.6 牌价。 |
 | 2026-08-31 | 补抓官方 Pricing，核实 Standard/Batch/Flex/Fast 与长上下文缓存价；补充 OpenRouter 端点和当时的促销渠道价。 |

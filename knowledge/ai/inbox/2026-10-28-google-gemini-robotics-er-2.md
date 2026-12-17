@@ -4,9 +4,9 @@ captured: 2026-10-28
 from: intel
 module: G
 business: true
-status: open
+status: merged
 review_after:
-entry:
+entry: registry/models/gemini-robotics-er-2.md
 sources:
   - name: Google Cloud 文档 Gemini Robotics ER 2
     url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/robotics-er-2

@@ -558,7 +558,6 @@ def build(domain: str = "ai"):
         if entry.startswith("entries/") and entry.endswith(".md"):
             href = "../modules/" + entry[len("entries/"):-3] + ".html"
             entry_link = f'<p class="sub"><a href="{href}">查看完整条目</a></p>'
-        pubs = []
         publish = meta.get("publish") if isinstance(meta.get("publish"), dict) else {}
         podcast_rel = str(publish.get("podcast") or "")
         audio_src = find_podcast_audio(root, podcast_rel)
@@ -575,20 +574,10 @@ def build(domain: str = "ai"):
                 f'<audio controls preload="metadata" src="../audio/{html_lib.escape(dest_name)}"></audio>'
                 "<p>点播放试听。页面不会自动出声。</p></div>"
             )
-        for label, key in (("小红书", "xhs"), ("播客", "podcast")):
-            if key == "podcast" and audio_src:
-                continue
-            rel = str(publish.get(key) or "")
-            if rel and (root / rel).exists():
-                pubs.append(f"{label} <code>{html_lib.escape(rel)}</code>")
-        publish_note = (
-            '<div class="note">同日文稿不进静态页，供手动使用：' + " · ".join(pubs) + "</div>"
-            if pubs else ""
-        )
         day_blocks.append(
             f'<section class="day" data-date="{html_lib.escape(day)}"{" hidden" if day_blocks else ""}>'
             f"<h1>{html_lib.escape(title)}</h1>"
-            f"{entry_link}{player_html}{publish_note}"
+            f"{entry_link}{player_html}"
             f"<h2>今日学习卡片</h2><article>{card_html}</article>"
             f"<h2>今天的回顾</h2><article>{intel_html}</article>"
             f"<h2>Quiz</h2>{quiz_html}</section>"

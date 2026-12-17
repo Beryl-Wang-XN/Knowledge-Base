@@ -4,9 +4,9 @@ captured: 2026-10-28
 from: intel
 module: E-economics
 business: true
-status: open
+status: merged
 review_after:
-entry:
+entry: entries/E-economics/token-billing.md
 sources:
   - name: Anthropic 新闻稿 Expanding our partnership with GSA
     url: https://www.anthropic.com/news/expanding-partnership-gsa
@@ -30,3 +30,4 @@ sources:
 ## 处置记录
 
 - 2026-10-28：新建，status=open。
+- 2026-11-24：并入 `entries/E-economics/token-billing.md`。

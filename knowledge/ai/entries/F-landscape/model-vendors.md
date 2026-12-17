@@ -37,7 +37,7 @@ sources:
     tier: 工具站
     verified: 2026-08-31
 created: 2026-08-31
-updated: 2026-08-31
+updated: 2026-11-30
 status: 已消化
 ---
 
@@ -250,6 +250,28 @@ flowchart TD
 5. **竞品监测至少分三张榜。** OpenRouter 看采用量，内部评测看质量，真实账单看经济性；三者不能互相替代。
 6. **多供应商不是“多接几个 API”。** 同层模型需统一能力标签、工具调用协议、错误码、限流和数据政策，才能真正实现故障切换与成本路由。
 
+## Anthropic 上市（2026-11-24）
+
+2026-10-26，Anthropic, PBC 公告已向 SEC 提交 Form S-1，拟发行 Class A common stock，拟在 Nasdaq Global Select Market 以代码 ANT 上市。当时写明发行股数和价格区间都还没确定，注册声明尚未生效。招股说明书预计通过 Goldman Sachs 与 Morgan Stanley 提供。
+
+2026-11-20 的另一篇公告写发行已经完成，不能再用 10 月 26 日的「尚未生效」描述现状：
+
+- 合计 1,127,000,000 股 Class A，发行价每股 $83.00。其中承销商额外认购权 147,000,000 股已全部行使。
+- 1,103,351,354 股由 Anthropic 出售，23,648,646 股由出售股东出售。扣除承销折扣和发行费用前，发行总募资约 $935 亿，Anthropic 收到约 $916 亿。出售股东那部分 Anthropic 没有收到。
+- Class A 从 2026-11-19 起在 Nasdaq Global Select Market 交易，代码 ANT。注册声明于 2026-11-18 生效。
+- 同期私募向 AMD、Broadcom、Google、Micron、Microsoft、NVIDIA、TSMC Partners 出售合计 313,253,007 股 Class N，同样每股 $83.00，总购买价约 $260 亿。这笔未按 1933 年证券法注册。
+- 公开发行（含出售股东）加这笔私募，扣除费用前合计约 $1195 亿。
+
+## 训练数据偏好信号（2026-11-30）
+
+2026-10-30，OpenAI 与 Google 分别写，将支持 robots.txt 里的一套共用信号，让网站用一次声明告诉多家 AI 提供商：内容能否用于基础生成式模型训练。两边都写这不取代各自已经在用的爬虫控制。
+
+OpenAI 新闻室写，将尊重这个共用信号，打算在未来几个月实现，实现细节另发。这篇没有写出 token 字符串，也没有列出同日的全部参与方。
+
+Google Search Central 同日写，网站可以在 robots.txt 里用共享 policy token。若站点用该 token 退出训练，且没有单独写明 Google-Extended，Google 计划把它理解成禁止 Google-Extended。明确允许 Google-Extended 的网站，仍可出现在 Gemini 应用的 grounding 回复里。Google 写的目标是与其他提供商一起，在 2027 年支持这套控制。
+
+2026-11-30 打开的 IETF 草案已经是 `draft-kelley-aipref-training-preference-signal-01`，日期 2026-11-16，作者栏单位写 Anthropic，状态是 Internet-Draft，到期日写 2027-05-20。例子是 `User-Agent: __usage_ai-training`。作者栏的单位只说明草案署名，产品采用要看各家自己的公告。OpenAI 那篇仍然没有这个 token 字符串。
+
 ## 原文与参考
 
 - [Models | OpenAI API](https://platform.openai.com/docs/models)（OpenAI，2026-08-31 核实）
@@ -260,4 +282,9 @@ flowchart TD
 - [通义实验室 | Qwen](https://tongyi.aliyun.com/landing/?family=qwen)（阿里云，2026-08-31 核实）
 - [Qwen 官方博客](https://qwenlm.github.io/)（Qwen Team，2026-08-31 核实）
 - [LLM Rankings | OpenRouter](https://openrouter.ai/rankings)（OpenRouter，数据截至 2026-08-30）
+- [Anthropic files S-1 with the SEC](https://www.anthropic.com/news/s1-sec)（Anthropic，2026-10-26，2026-11-24 核实）
+- [Anthropic announces closing of initial public offering](https://www.anthropic.com/news/ipo-close)（Anthropic，2026-11-20，2026-11-24 核实）
+- [Making it easier for websites to express AI training preferences](https://openai.com/index/helping-websites-express-ai-training-preferences/)（OpenAI，2026-10-30，2026-11-30 核实）
+- [Supporting a shared AI training control for websites](https://developers.google.com/search/blog/2026/10/ai-training-control)（Google，2026-10-30，2026-11-30 核实）
+- [draft-kelley-aipref-training-preference-signal-01](https://datatracker.ietf.org/doc/draft-kelley-aipref-training-preference-signal/)（IETF Internet-Draft，2026-11-16，2026-11-30 核实）
 - 关键术语对照：Vendor（厂商）、Model Family（模型家族）、Tier（商品层级）、Model ID（模型标识）、Alias（滚动别名）、Snapshot（固定快照）、Stable（稳定版）、Preview（预览版）、Open-weight（开放权重）、Share of Spend（消费金额占比）。

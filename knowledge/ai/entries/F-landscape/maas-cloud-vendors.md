@@ -32,8 +32,16 @@ sources:
     url: https://cloud.google.com/blog/products/ai-machine-learning/expanding-claude-availability-on-google-cloud
     tier: 一手
     verified: 2026-11-09
+  - name: OpenAI《OpenAI expands partnership with Oracle》
+    url: https://openai.com/index/oracle-apps-in-chatgpt/
+    tier: 一手
+    verified: 2026-11-30
+  - name: OpenAI《OpenAI and ServiceNow expand partnership》
+    url: https://openai.com/index/openai-servicenow-partnership-expansion/
+    tier: 一手
+    verified: 2026-11-30
 created: 2026-08-31
-updated: 2026-11-09
+updated: 2026-11-30
 status: 已消化
 ---
 
@@ -225,6 +233,8 @@ Bedrock 强调身份、Policy、Guardrails、Observability 与合规；百炼强
 6. **国内云竞品重点看全链路捆绑。** 方舟和百炼都从模型 API 向 Agent、知识库和定制部署延伸；TokenHub 应决定哪些能力自建、哪些通过标准协议集成，避免在非核心层全面铺开。
 7. **多一个云渠道，不等于多一套牌价。** 2026-10-21 OpenAI 宣布前沿模型和 Codex 的智能体流程将进入 Google Cloud Model Garden，交易走 Marketplace，已有 GCP 承诺额度可以抵扣。正式上线写的是未来数周。公告没有写模型清单和价格。Microsoft 仍是 OpenAI 的主要云合作方。Google Cloud 自己的博客另列了 GPT-6 Astra、GPT-6.1 Sol、GPT-6 Luna，那是 Google 的页面，不覆盖本库已核实的 GPT-5.6 直连牌价。
 8. **同一云上的 Claude，要先问谁是数据处理者。** 2026-10-23 Google Cloud 宣布 Anthropic 托管的部署选项一般可用，与原有的 Google 托管选项并列。博客写两边是同一批前沿模型、同一套价格、同一张 Google Cloud 账单，承诺额度都可以抵扣。差别是数据处理者和新平台功能何时可用：Anthropic 托管由 Anthropic 按自己的商业条款做数据处理者，Managed Agents（beta）、skills、代码执行当天可用；Google 托管由 Google Cloud 按现有客户协议做数据处理者，有 VPC Service Controls、客户管理密钥，以及美国、欧盟、亚太的数据驻留，新功能要等接进这套基础设施。博客点名当时可访问的模型包括 Claude Fable 5.1、Sonnet 5.5、Haiku 5.5、Opus 5.5。没有单独的单价表。Opus 5.5 Fast 的速度倍数和加价不在这篇博客里，没有准确数据。
+9. **Oracle Marketplace 增加的是采购路径。** 2026-10-27 OpenAI 写，美国的 Oracle 客户可以通过 Oracle Marketplace，用现有采购流程和符合条件的 Universal Credits，购买 OpenAI API、Codex 和 ChatGPT Work。同一篇还写 Oracle 正在做 AI Workspace，把 Oracle 应用和数据接进 ChatGPT。同期点名的 Oracle AI Security Mesh、AI SMB Bundle、App Composer 都写成由 OpenAI 模型支撑，定价和上线时间这篇没有给。OpenAI 转述 Oracle 的用量是 13 万活跃 ChatGPT 用户、超过 9.5 万活跃 Codex 用户，这是渠道用户数。招聘案例从两到四天缩到 15–20 分钟，是 Oracle 自己的说法。
+10. **ServiceNow 进 ChatGPT 的部分，要拆「今天能用」和「写了日期的计划」。** 2026-10-28 OpenAI 写，ServiceNow MCP 插件当天就在 OpenAI marketplace，增强能力预计 2026 年底。客户把自己的实例接到 ChatGPT，Action Fabric 沿用该组织已有的规则和权限。Control Tower 语音预计 2027 年第一季度。双方安全能力预计 2027 年 1 月早期访问，2027 年第二季度一般可用。AI Workflow Factory 里的 Codex 预计 2027 年。ServiceNow 计划把 ChatGPT Work 和 Codex 扩到全体员工。合同金额、席位和调用量这篇没有，没有准确数据。Control Tower Alliance 的创始成员名单，今天没有打开到新闻稿，不记在这里。
 
 ## 原文与参考
 
@@ -234,4 +244,6 @@ Bedrock 强调身份、Policy、Guardrails、Observability 与合规；百炼强
 - [Amazon Bedrock](https://aws.amazon.com/bedrock/)（AWS，2026-08-31 核实）
 - [OpenRouter](https://openrouter.ai/)（OpenRouter，2026-08-31 核实）
 - [Expanding Claude availability and deployment choice on Google Cloud](https://cloud.google.com/blog/products/ai-machine-learning/expanding-claude-availability-on-google-cloud)（Google Cloud，2026-10-23 发布，2026-11-09 核实）
+- [OpenAI expands partnership with Oracle](https://openai.com/index/oracle-apps-in-chatgpt/)（OpenAI，2026-10-27，2026-11-30 核实）
+- [OpenAI and ServiceNow expand partnership](https://openai.com/index/openai-servicenow-partnership-expansion/)（OpenAI，2026-10-28，2026-11-30 核实）
 - 关键术语对照：MaaS（Model as a Service，模型即服务）、API Aggregator（API 聚合商）、Inference Provider（推理供应商）、Fallback（故障回退）、Guardrails（安全护栏）、Knowledge Base（知识库）、SFT（有监督微调）、CPT（继续预训练）、DPO（直接偏好优化）、TPM（每分钟 token 数）。

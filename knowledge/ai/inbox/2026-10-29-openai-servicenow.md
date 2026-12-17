@@ -4,9 +4,9 @@ captured: 2026-10-29
 from: intel
 module: F-landscape
 business: true
-status: open
+status: merged
 review_after:
-entry:
+entry: entries/F-landscape/maas-cloud-vendors.md
 sources:
   - name: OpenAI：OpenAI and ServiceNow expand partnership
     url: https://openai.com/index/openai-servicenow-partnership-expansion/

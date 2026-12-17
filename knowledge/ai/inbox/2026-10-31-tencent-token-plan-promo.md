@@ -4,7 +4,7 @@ captured: 2026-10-31
 from: intel
 module: E-economics
 business: true
-status: open
+status: dropped
 review_after:
 entry:
 sources:
@@ -44,3 +44,4 @@ sources:
 ## 处置记录
 
 - 2026-10-31：新建，status=open。
+- 2026-11-24：用户说这条不管了。

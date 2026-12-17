@@ -206,11 +206,13 @@ OpenAI 没有公布 Decisions API 的全局请求数或 token 数。OpenRouter �
 - **成本传导要打通。**每一档折扣/加价背后都是真实成本差异（Prefill vs Decode、填谷 vs 占档、缓存命中省 KV 重算）。把 B 模块的技术机制映射到计费档位，才能既不亏本又有竞争力，这正是 [unit-economics](unit-economics.md) 成本模型要回答的。
 - **对账与客户信任。**向客户解释账单、提供成本估算器、设计套餐（如"高缓存命中场景专属折扣"），都依赖对 token 计费的精确掌握。
 - Decisions API 把一类有界决定收成只计 input。2026-10-22 公告的牌价是 $0.10 / $0.01 每百万 input token，output 不加 token 费。它挂在 GPT-6 Luna 上，不能拿来改 GPT-5.6 的 $4 / $20。30 分钟和 12 小时缓存写入没有准确数据。
+- **政府渠道折扣不是公开牌价。** 2026-10-27 Anthropic 扩大与美国总务署的合作：政府客户的 Claude Enterprise、Claude for Government 和 Claude API 打六折（公告写 40% discount）。第一次覆盖全部产品面，包括直接向 Anthropic 买，以及未来几个月经云厂商买；并延伸到州、地方、部落和领地政府。没有最低消费，按实际用量付。官方估计可为政府节省 10 亿美元。用量是他们自己的口径：约 500 家美国联邦、州和地方机构在用；Claude for Government 周活自 2 月起大约增至 8 倍；联邦文职机构用量一年大约增至 20 倍。这篇没有改公开 API 标价。Claude for Government 于 2026-09-30 一般可用，FedRAMP High。Bedrock 上为 FedRAMP High，部分模型在 AWS GovCloud 有 DoD IL4 / IL5；Vertex AI 上为 FedRAMP High。Claude Enterprise 正在走 FedRAMP 20x 的 Moderate。
 
 ## 原文与参考
 
 - [OpenAI API Pricing](https://platform.openai.com/docs/pricing)（OpenAI 官方，2026-08-31 核实；页面未标注发布日期）
 - [Anthropic / Claude Plans & Pricing](https://claude.com/pricing)（Anthropic 官方，2026-08-31 核实）
+- [Expanding our partnership with GSA](https://www.anthropic.com/news/expanding-partnership-gsa)（Anthropic，2026-10-27，2026-11-24 核实）
 - [OpenRouter Models](https://openrouter.ai/models)（多供应商真实报价，2026-08-31 核实，用于交叉验证）
 - 关联条目：[Prefill/Decode](../B-inference/prefill-vs-decode.md)、[KV Cache 与 PagedAttention](../B-inference/kv-cache-pagedattention.md)、[单位经济](unit-economics.md)
 - 关键术语对照：Token（词元）、Input/Output Tokens（输入/输出词元）、Prompt / Prefix Caching（提示/前缀缓存）、Cache Write / Cache Read（缓存写入/读取）、Batch API（批处理接口）、TTL（缓存生存时间）、Tokenization（分词）、Data Residency（数据驻留）。

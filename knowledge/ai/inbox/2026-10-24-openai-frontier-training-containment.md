@@ -4,9 +4,9 @@ captured: 2026-10-24
 from: intel
 module:
 business: false
-status: open
+status: merged
 review_after:
-entry:
+entry: entries/F-landscape/frontier-training-containment.md
 sources:
   - name: OpenAI：Securing our frontier model training environment
     url: https://openai.com/index/securing-our-frontier-model-training-environment
@@ -32,3 +32,4 @@ sources:
 ## 处置记录
 
 - 2026-10-24：新建，status=open。
+- 2026-11-24：并入 `entries/F-landscape/frontier-training-containment.md`。

@@ -4,9 +4,9 @@ captured: 2026-10-27
 from: intel
 module: F-landscape
 business: true
-status: open
+status: merged
 review_after:
-entry:
+entry: entries/F-landscape/model-vendors.md
 sources:
   - name: Anthropic files S-1 with the SEC
     url: https://www.anthropic.com/news/s1-sec
@@ -30,3 +30,4 @@ sources:
 ## 处置记录
 
 - 2026-10-27：新建，status=open。
+- 2026-11-24：并入 `entries/F-landscape/model-vendors.md`。

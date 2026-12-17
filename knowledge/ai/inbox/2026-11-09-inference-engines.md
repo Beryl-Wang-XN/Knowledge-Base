@@ -4,7 +4,7 @@ captured: 2026-11-09
 from: followup
 module: B-inference
 business: false
-status: promote
+status: merged
 review_after:
 entry: entries/B-inference/inference-frameworks.md
 sources:

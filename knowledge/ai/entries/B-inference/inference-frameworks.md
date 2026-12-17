@@ -24,8 +24,24 @@ sources:
     url: https://www.lmsys.org/blog/2026-10-22-sglang-trainium-beta/
     tier: 一手
     verified: 2026-11-05
+  - name: vLLM 稳定版文档首页
+    url: https://docs.vllm.ai/en/stable/
+    tier: 一手
+    verified: 2026-11-30
+  - name: vLLM《Reinforcement Learning from Human Feedback》
+    url: https://docs.vllm.ai/en/stable/training/rlhf/
+    tier: 一手
+    verified: 2026-11-30
+  - name: SGLang 文档首页
+    url: https://docs.sglang.ai/
+    tier: 一手
+    verified: 2026-11-30
+  - name: TensorRT-LLM Overview
+    url: https://nvidia.github.io/TensorRT-LLM/overview.html
+    tier: 一手
+    verified: 2026-11-30
 created: 2026-08-31
-updated: 2026-11-05
+updated: 2026-11-30
 status: 已消化
 ---
 
@@ -103,6 +119,20 @@ flowchart TD
 
 这和「把 DeepSeek 的线上引擎整套搬进现有服务」不是一回事。能拿来的是离线推理和已开源的引擎能力。KV cache 怎么管、请求怎么在副本之间均衡，官方写明还绑在他们自己的基础设施上。
 
+## 三套引擎处在哪一层（2026-11-30 核实）
+
+一次请求穿过四层。Agent 和工作流负责要做什么。引擎负责把 checkpoint 跑起来，并按 OpenAI 兼容的 HTTP 把结果交出去。卡负责算力和显存。模型权重是另一层，从 checkpoint 装进引擎。
+
+2026-11-30 打开的现行文档把这三层写成：
+
+- **vLLM 稳定版**写自己接 Hugging Face 模型，对外是 OpenAI 兼容的 API server，也能跑在 NVIDIA、AMD 和 x86 / ARM / PowerPC CPU 上。首页仍写支持 200 多种 Hugging Face 架构。
+- **SGLang** 写兼容 Hugging Face 与 OpenAI API，并写自己已经和主要强化学习框架集成。每天超过 40 万块 GPU、数万亿 token 仍是官方口径。
+- **TensorRT-LLM** 写自己加速的是 NVIDIA GPU 上的大语言模型，架构建在 PyTorch 上。权重可以从 Hugging Face、NeMo 或自定义 checkpoint 装入。`trtllm-serve` 仍是给 OpenAI 客户端用的服务入口。
+
+后训练把引擎用在 rollout 这一步。vLLM 的 RLHF 文档写，一批开源强化学习库用 vLLM 做快速 rollout，名单按字母排列并写明并不穷尽，其中有 TRL、verl、OpenRLHF。训练进程和推理进程之间的权重同步另写在 Weight Transfer：多卡用 NCCL，同一张卡用 IPC。SGLang 首页只写「与主要强化学习框架集成」，没有在首页点名清单。已经在 2026-11-05 核实过的例子仍有效：Trainium3 上由 SGLang 出 rollout，Miles 用 Megatron 在单台 H200 上做 GRPO。
+
+PagedAttention、RadixAttention、in-flight batching 各是各家文档里的机制名。上面 8 月 31 日的性能数字仍停在当天核实的文档，overview 正文今天没有再给出那组 H100 / H200 倍数，不把它们改记成 11 月 30 日的新测量。
+
 ### SGLang 上 AWS Trainium（2026-11-05 核实）
 
 [LMSYS 2026-10-22 的博文](https://www.lmsys.org/blog/2026-10-22-sglang-trainium-beta/)宣布 SGLang 的 AWS Trainium 插件进入 beta，建在 AWS 的 PyTorch 后端 TorchNeuron 上。beta 覆盖 Trainium2 和 Trainium3 的两类负载：LLM 推理服务，以及后训练时的 RL rollout。
@@ -117,6 +147,7 @@ flowchart TD
 - **TensorRT-LLM 转向 PyTorch 后端**是重要信号（灵活性 vs 极致性能的路线调整），选型认知需持续更新。
 - SGLang 由 LMSYS（LMArena 运营方）主导，值得关注——它同时连接着"推理引擎"和"权威评测"两个我们关心的领域。
 - 2026-10-22 的 Trainium beta 把 rollout 和训练拆到不同硬件上：Trainium3 生成，单台 H200 训练。吞吐和相对 GPU 的价差这篇没有给，不能写进成本模型。要看的是 SGLang 的接口能不能让同一套服务在 GPU 和 Trainium 之间搬。
+- 报价和排障先问请求停在哪一层。Agent 看到的是 OpenAI 兼容接口。引擎决定 KV、批处理和权重怎么放上卡。卡和 checkpoint 换一家，接口可以不变，成本和能跑的模型会变。强化学习要另算 rollout 用的是哪套引擎、新权重怎么同步回去。
 
 ## 原文与参考
 
